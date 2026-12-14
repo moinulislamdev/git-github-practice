@@ -1,0 +1,106 @@
+Professional Git & GitHub Workflow
+
+1. GitHub — main branch
+
+2. Fetch + Pull latest changes
+
+3. Create feature branch
+
+4. Code → Add → Commit
+
+5. Push feature branch to GitHub
+
+6. Create Pull Request (PR)
+
+7. Review → Merge into main
+
+8. Workflow completed
+    Local main update
+
+
+
+Step 1: Fetch GitHub main branch
+
+git switch main
+git remote -v
+git fetch remote_name
+git branch -a
+git pull --ff-only remote_name main
+
+
+
+Step 2: Create another branch
+
+git switch -c feature/workname
+
+
+
+Step 3: Work and commit
+
+git status
+git add .
+git commit -m "Add login feature"
+
+একাধিক কাজ করলে একাধিক meaningful commit করতে পারো।
+
+
+
+Step 4: Push branch to GitHub
+
+git push -u remote_name feature/login
+
+
+
+Step 5: Create Pull Request
+
+GitHub website-এ:
+1. Repository open করো।
+2. Pull requests → New pull request।
+3. Base: main
+4. Compare: feature/login
+5. Create pull request।
+
+
+
+Step 6: Merge Pull Request
+
+PR review করে সব ঠিক থাকলে:
+- Merge pull request
+- Confirm merge
+
+
+
+Step 7: Update local main
+
+git switch main
+git pull --ff-only remote_name main
+
+
+
+পুরোনো feature branch delete করতে পারো:
+
+git branch -d feature/login
+git push remote_name --delete feature/login
+
+
+
+Command	কখন ব্যবহার করবে
+
+git fetch	Remote changes জানতে
+git pull	Local branch update করতে
+git reset --hard	Local changes discard করে নির্দিষ্ট commit-এ যেতে
+git merge	অন্য branch-এর changes একত্র করতে
+git rebase	Branch-এর commit history নতুন base-এ সাজাতে
+git switch -c	নতুন branch তৈরি করতে
+git push	GitHub-এ changes পাঠাতে
+
+
+
+
+মনে রাখবে:
+- প্রতিটি নতুন কাজের জন্য নতুন feature branch।
+- সরাসরি main branch-এ কাজ করবে না।
+- সাধারণ workflow-তে reset --hard দরকার নেই।
+- Team project-এ PR review করে merge করবে।
+- main সবসময় updated রাখবে।
+এটাই একটি standard professional Feature Branch + Pull Request workflow।
