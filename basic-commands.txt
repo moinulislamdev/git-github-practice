@@ -2,6 +2,10 @@ git -v
 git --version
 sudo apt install git
 
+git config --global user.name "your github username"
+git config --global user.email "your github email"
+git config --global core.editor vim/nano
+
 mkdir directory_name
 touch file_name
 cd directory_name/file_name
@@ -16,3 +20,16 @@ ls -la
 git status 
 git add file_name
 git add .
+git commit -m "Message" -m "Description"
+git log
+git log --oneline 
+git log -p
+
+
+ssh-keygen -t ecdsa -b 384 -C "your github email"
+
+git remote -v 
+git remote add origin ssh_key
+git branch -M main
+git branch
+git push -u moinul main
