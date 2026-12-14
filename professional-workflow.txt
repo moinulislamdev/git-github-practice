@@ -59,14 +59,14 @@ GitHub website-এ:
 1. Repository open করো।
 2. Pull requests → New pull request।
 3. Base: main
-4. Compare: feature/login
+4. Compare: feature/workname
 5. Create pull request।
 
 
 
 Step 6: Merge Pull Request
 
-PR review করে সব ঠিক থাকলে:
+PR review করে সব ঠিক থাকলে:   Professional workflow-তে PR create করার পর Reviewer code review করে, তারপর approval পেলে merge করা হয়।
 - Merge pull request
 - Confirm merge
 
