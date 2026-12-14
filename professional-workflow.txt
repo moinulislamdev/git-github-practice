@@ -24,8 +24,10 @@ Step 1: Fetch GitHub main branch
 git switch main
 git remote -v
 git fetch remote_name
+git status
 git branch -a
-git pull --ff-only remote_name main
+git pull --ff-only remote_name main         git log --oneline main..remote_name/main
+                                            git merge --ff-only remote_name/main
 
 
 
@@ -39,7 +41,7 @@ Step 3: Work and commit
 
 git status
 git add .
-git commit -m "Add login feature"
+git commit -m "Add meaningful message" -m "Description"
 
 একাধিক কাজ করলে একাধিক meaningful commit করতে পারো।
 
@@ -47,7 +49,7 @@ git commit -m "Add login feature"
 
 Step 4: Push branch to GitHub
 
-git push -u remote_name feature/login
+git push -u remote_name feature/workname
 
 
 
@@ -79,8 +81,8 @@ git pull --ff-only remote_name main
 
 পুরোনো feature branch delete করতে পারো:
 
-git branch -d feature/login
-git push remote_name --delete feature/login
+git branch -d feature/workname
+git push remote_name --delete feature/workname
 
 
 
@@ -104,3 +106,11 @@ git push	GitHub-এ changes পাঠাতে
 - Team project-এ PR review করে merge করবে।
 - main সবসময় updated রাখবে।
 এটাই একটি standard professional Feature Branch + Pull Request workflow।
+
+
+
+- fetch করলে Local branch পরিবর্তন হয় না।
+- কী কী নতুন commit এসেছে দেখতে পারবে।
+- merge --ff-only সাধারণ merge commit তৈরি করবে না।
+- Fast-forward সম্ভব না হলে operation fail করবে; নিজে থেকে merge conflict তৈরি করবে না।
+মনে রাখবে: fetch হলো information নেওয়া, আর merge হলো সেই changes নিজের branch-এ নেওয়া। এভাবে তোমার control বেশি থাকবে।
