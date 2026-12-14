@@ -1,0 +1,18 @@
+git -v 
+git --version
+sudo apt install git
+
+mkdir directory_name
+touch file_name
+cd directory_name/file_name
+vim file_name
+nano file_name
+cat file_name
+git init 
+
+ls -a 
+ls -la 
+
+git status 
+git add file_name
+git add .
