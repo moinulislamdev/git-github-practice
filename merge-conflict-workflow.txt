@@ -1,0 +1,130 @@
+Git Merge Conflict Professional Workflow
+
+Merge Conflict মানে একই file-এর একই অংশে দুই বা তার বেশি branch-এ incompatible changes হয়েছে।
+Git নিজে সিদ্ধান্ত নিতে পারছে না কোন পরিবর্তন রাখবে।
+
+সবচেয়ে গুরুত্বপূর্ণ ৫টি বিষয়
+1. Conflict হলে প্রথমে git status।
+2. Conflict marker দেখে manually code ঠিক করবে।
+3. সব marker remove করবে।
+4. git add করে git commit করবে।
+5. git push করলে existing PR update হবে।
+
+
+
+Step 1: Current branch check করো
+
+git branch
+git status
+
+
+Step 2: Main branch-এর latest changes নিয়ে আসো
+
+git fetch original_remote_name
+git switch main
+git merge --ff-only original_remote_name/main
+
+এখন তোমার local main updated।
+
+
+
+Step 3: আবার feature branch-এ যাও
+
+git switch feature/workname
+
+
+
+Step 4: Main branch merge করো
+
+git merge main
+
+Conflict detected
+ধরো Git এমন message দেখাল:
+
+Auto-merging filename
+CONFLICT (content): Merge conflict in filename
+Automatic merge failed; fix conflicts and then commit the result.
+
+
+
+Step 5: Identify conflict files
+
+git status
+
+Output এমন হতে পারে:
+Unmerged paths:
+  both modified: filename
+  both modified: filename
+
+
+
+Step 6: Open conflicted file
+
+Marker      	অর্থ
+<<<<<<< HEAD	তোমার current feature branch-এর code
+=======	        দুই পরিবর্তনের separator
+>>>>>>> main	যে main branch merge করছ তার code
+
+
+
+Step 7: Resolve conflict manually
+
+এখন সিদ্ধান্ত নেবে কোন code রাখবে।
+অবশ্যই সব conflict marker মুছে ফেলবে।
+একাধিক conflicted file থাকলে প্রতিটি file একইভাবে ঠিক করবে।
+
+
+
+Step 8: Mark conflict as resolved
+
+সব file ঠিক করার পর:
+
+git status
+git add .
+git status
+
+
+
+Step 10: Complete the merge
+
+git commit -m "Resolve merge conflicts"
+
+এখন merge সম্পন্ন।
+মনে রাখবে, merge conflict resolve করার পর git commit করলেই merge শেষ হয়। আলাদা করে আবার git merge main দিতে হবে না।
+
+
+
+Step 11: Push to GitHub
+
+git push remote_name feature/workname (branch name)
+
+এখন GitHub-এর আগের Pull Request স্বয়ংক্রিয়ভাবে update হবে।
+
+
+
+Step 12: Reviewer review করবে
+
+
+
+
+13. যদি ভুল করে ফেলো, Merge Abort করবে কীভাবে?
+
+ধরো conflict solve করতে গিয়ে বুঝলে ভুল হয়েছে। এখন আগের অবস্থায় ফিরে যেতে চাও।
+
+git merge --abort
+
+এতে চলমান merge বাতিল হয়ে merge শুরু করার আগের অবস্থায় ফিরে যাবে।
+git merge --abort করার আগে conflict চলাকালীন নিজের নতুন uncommitted changes থাকলে সেগুলোও হারাতে পারে। তাই আগে git status দেখে নেবে।
+
+
+
+
+Important Git Commands
+Command	    কাজ
+git status	Conflict check
+git diff	Changes দেখা
+git diff --check	Whitespace errors check
+git merge --abort	Merge বাতিল
+git add .	Resolved files stage
+git commit	Merge complete
+git push	GitHub update
