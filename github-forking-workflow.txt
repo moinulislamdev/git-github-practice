@@ -1,0 +1,137 @@
+Complete Professional Forking Workflow
+
+
+1. Original Repository (Other Developer)
+2. GitHub — main branch
+3. Fork
+4. Your GitHub Repository
+5. Your fork — main branch
+6. Clone + Add upstream
+7. Your Local Repository
+8. main → feature branch → coding
+9. Push to your fork
+10. Pull Request
+11. Your fork's feature → Original repository's main
+12. Review → Fix → Approval → Merge
+
+
+
+Step 1: Fork the original repository
+
+এখন original repository-এর একটি copy তোমার GitHub account-এ তৈরি হবে।
+
+
+
+Step 2: Clone your fork
+
+তোমার নিজের fork clone করবে, original repository নয়।
+git clone ssh_key          git clone ssh_key .(For current directory)
+cd directory_name
+
+
+
+Step 3: Add original repository as upstream
+
+এখানে দুটি remote থাকবে।
+Remote  	কাজ
+remote_name	তোমার নিজের fork
+remote_name	Original developer-এর repository
+
+git remote -v
+
+এখন original repository add করো:
+git remote add original_remote_name ssh_key
+
+git remote -v
+
+
+
+Step 4: Update your local main from original repository
+
+প্রথমে original repository-এর latest changes fetch করো:
+git fetch original_remote_name
+git switch main
+git merge --ff-only original_remote_name/main
+
+নিজের GitHub fork-এর main-ও update করতে চাইলে:
+git push remote main
+
+
+
+Step 5: Create a new feature branch
+
+
+Step 6: Work, add and commit
+
+
+Step 7: Push to your GitHub fork
+
+
+Step 8: Before creating PR, self-review
+
+নিজের code একবার review করবে।
+git status
+git diff original_remote_name/main...HEAD
+git log --oneline
+সব ঠিক থাকলে GitHub-এ Pull Request তৈরি করবে।
+
+
+Step 9: Create Pull Request
+
+তোমার GitHub fork থেকে:
+1. Pull requests → New pull request।
+2. Compare across forks প্রয়োজন হলে click করো।
+3. নিচের configuration দাও।
+
+তারপর PR title, description লিখে Create Pull Request করো।
+এখন original repository owner বা maintainer তোমার PR review করতে পারবেন।
+
+
+
+Step 10: Reviewer যদি changes চায়
+
+ধরো reviewer PR-এ comment করল:
+Please fix the validation logic.
+তাহলে comment-এর উত্তর দিতে পারো। প্রয়োজন হলে reviewer-কে clarification জিজ্ঞাসা করবে।
+
+তারপর তোমার local project-এ:
+git switch existing_new_branch
+
+Code fix করো।
+git status
+git add .
+git commit -m "Fix login validation"
+git push
+
+সবচেয়ে গুরুত্বপূর্ণ: নতুন PR তৈরি করবে না। একই existing_new_branch-এ push করবে।
+তাহলে আগের Pull Request স্বয়ংক্রিয়ভাবে update হয়ে যাবে।
+আগের commit message একই রাখতে হবে না। নতুন fix-এর জন্য নতুন meaningful commit message দেবে।
+একই branch-এ push করলেই আগের PR automatically update হবে।
+
+
+
+Step 11: Reviewer আবার review করবে
+
+এখন reviewer:
+1. Updated code review করবে।
+2. প্রয়োজন হলে আবার changes চাইবে।
+3. সব ঠিক থাকলে Approve করবে।
+কোনো review conversation resolve করা বাকি থাকলে সেটাও address করবে।
+
+
+
+Step 12: PR merge হলে
+
+Original repository maintainer তোমার PR merge করবেন।
+তবে নিজের local ও fork-এর main update করবে।
+
+git switch main
+git fetch original_remote_name
+git merge --ff-only original_remote_name/main
+git push remote_name main
+
+পুরোনো feature branch delete করতে পারো:
+git branch -D existing_new_branch
+git push remote_name --delete existing_new_branch
+
+
