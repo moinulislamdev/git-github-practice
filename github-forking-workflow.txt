@@ -81,7 +81,6 @@ Step 9: Create Pull Request
 তোমার GitHub fork থেকে:
 1. Pull requests → New pull request।
 2. Compare across forks প্রয়োজন হলে click করো।
-3. নিচের configuration দাও।
 
 তারপর PR title, description লিখে Create Pull Request করো।
 এখন original repository owner বা maintainer তোমার PR review করতে পারবেন।
@@ -100,7 +99,7 @@ git switch existing_new_branch
 Code fix করো।
 git status
 git add .
-git commit -m "Fix login validation"
+git commit -m "Fix feature message  validation"
 git push
 
 সবচেয়ে গুরুত্বপূর্ণ: নতুন PR তৈরি করবে না। একই existing_new_branch-এ push করবে।
@@ -127,7 +126,9 @@ Original repository maintainer তোমার PR merge করবেন।
 
 git switch main
 git fetch original_remote_name
+git log --oneline main..original_remote_name/main
 git merge --ff-only original_remote_name/main
+
 git push remote_name main
 
 পুরোনো feature branch delete করতে পারো:
