@@ -26,6 +26,7 @@ git remote -v
 git fetch remote_name
 git status
 git branch -a
+
 git pull --ff-only remote_name main         git log --oneline main..remote_name/main
                                             git merge --ff-only remote_name/main
 
@@ -75,13 +76,16 @@ PR review করে সব ঠিক থাকলে:   Professional workflow-�
 Step 7: Update local main
 
 git switch main
+git fetch remote_name
+					git log --oneline main..remote_name/main
+					git merge --ff-only remote_name/main
 git pull --ff-only remote_name main
 
 
 
 পুরোনো feature branch delete করতে পারো:
 
-git branch -d feature/workname
+git branch -D feature/workname
 git push remote_name --delete feature/workname
 
 
