@@ -1,0 +1,128 @@
+Professional PR Review Workflow
+
+কাজ	                কী করবে
+Code review	         GitHub-এ
+Automated testing	 GitHub Actions / CI
+Local testing	     প্রয়োজন অনুযায়ী
+Bug থাকলে	         Request changes
+সব ঠিক থাকলে	    Approve
+Final integration	 Merge PR
+
+
+1. Developer creates Pull Request
+
+2. Mentor reviews code on GitHub
+
+    Diff, logic, security, code quality
+
+3. Automated CI/CD checks
+
+    Tests, linting, build
+
+4. Fetch PR and test locally
+
+    When needed, especially for complex changes
+
+5. Approve → Merge PR
+
+
+
+1. First: Review PR on GitHub
+
+GitHub-এ প্রথমে দেখবে:
+- Code changes (Files changed)
+- Logic ঠিক আছে কি না
+- Security issue আছে কি না
+- Existing functionality নষ্ট হয়েছে কি না
+- Automated checks pass করেছে কি না
+কোনো সমস্যা থাকলে Review changes → Request changes করবে এবং comment লিখবে।
+
+
+
+2. Clone করা original project locally
+
+যদি আগে থেকেই original project local-এ থাকে, সেটাই ব্যবহার করবে।
+প্রথমে নিশ্চিত হও working directory clean:
+
+git status
+
+তারপর latest main আনবে:
+
+git switch main
+git remote -v
+git fetch remote_name
+git status
+git branch -a
+
+git pull --ff-only remote_name main         git log --oneline main..remote_name/main
+                                            git merge --ff-only remote_name/main
+
+
+3. PR locally fetch করবে
+
+ধরো PR number 25।
+
+git fetch remote_name pull/25/head:pr-25
+git branch -a
+
+এখন PR-এর জন্য local branch তৈরি হয়েছে।
+
+git switch pr-25
+
+এখন contributor-এর submitted code locally দেখতে পারবে।
+
+
+
+4. Locally test করবে
+
+git status
+git diff main...pr-25
+
+প্রয়োজন হলে application চালিয়ে manually test করবে।
+
+
+
+5. Merge result test করতে চাইলে
+
+শুধু PR branch test করা আর main-এর সঙ্গে merge হওয়ার পর test করা এক বিষয় নয়।
+GitHub-এর proposed merge commit fetch করতে পারো:
+
+git fetch remote_name pull/25/merge:pr-25-merge
+git switch pr-25-merge
+
+এখানে PR এবং GitHub-এর target branch-এর combined result test করতে পারবে।
+নোট: PR mergeable থাকলে GitHub এই merge reference তৈরি করে। Conflict থাকলে এটি পাওয়া নাও যেতে পারে।
+
+
+
+6. Review decision
+
+সবকিছু ঠিক থাকলে GitHub-এ:
+1. Pull Request open করো।
+2. Review changes click করো।
+3. Approve select করো।
+4. Submit review করো।
+5. Merge pull request click করো।
+6. Confirm merge করো।
+সমস্যা থাকলে Request changes দিয়ে contributor-কে জানাবে।
+
+
+7. Clean up local branches
+
+git switch main
+git fetch remote_name
+					git log --oneline main..remote_name/main
+					git merge --ff-only remote_name/main
+git pull --ff-only remote_name main
+
+
+
+8. পুরোনো feature branch delete করতে পারো:
+
+git branch -D feature/workname
+git push remote_name --delete feature/workname
+
+
+
+সাধারণত Mentor contributor-এর PR branch-এ নিজে code পরিবর্তন করে push করে না। Review comment দিয়ে contributor-কে fix করতে বলে।
+এরপর contributor একই branch-এ নতুন commit push করে, এবং existing PR update হয়।
